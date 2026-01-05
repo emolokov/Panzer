@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Танчики - 8-битная версия</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <h1><i class="fas fa-tank"></i> ТАНЧИКИ <span class="pixel-text">8-bit</span></h1>
+            <div class="game-info">
+                <div class="info-box">
+                    <span class="label">Уровень:</span>
+                    <span id="level" class="value">1</span>
+                </div>
+                <div class="info-box">
+                    <span class="label">Жизни:</span>
+                    <span id="lives" class="value">3</span>
+                </div>
+                <div class="info-box">
+                    <span class="label">Очки:</span>
+                    <span id="score" class="value">0</span>
+                </div>
+                <div class="info-box">
+                    <span class="label">Враги:</span>
+                    <span id="enemies" class="value">20</span>
+                </div>
+            </div>
+        </header>
+        
+        <div class="game-content">
+            <div class="side-panel left-panel">
+                <h3><i class="fas fa-gamepad"></i> Управление</h3>
+                <div class="controls">
+                    <div class="control-item">
+                        <span class="key">W A S D</span>
+                        <span class="desc">Движение</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="key">ПРОБЕЛ</span>
+                        <span class="desc">Стрельба</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="key">P</span>
+                        <span class="desc">Пауза</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="key">R</span>
+                        <span class="desc">Рестарт</span>
+                    </div>
+                </div>
+                
+                <h3><i class="fas fa-trophy"></i> Рекорд</h3>
+                <div class="high-score">
+                    <div id="highScore">12500</div>
+                </div>
+            </div>
+            
+            <div class="game-main">
+                <canvas id="gameCanvas" width="640" height="640"></canvas>
+                <div class="game-message" id="gameMessage">
+                    <h2 id="messageTitle">ТАНЧИКИ</h2>
+                    <p id="messageText">Уничтожьте все вражеские танки!</p>
+                    <button id="startButton" class="pixel-button">
+                        <i class="fas fa-play"></i> НАЧАТЬ ИГРУ
+                    </button>
+                    <div class="instructions">
+                        <p><i class="fas fa-info-circle"></i> Используйте клавиши WASD для движения</p>
+                        <p><i class="fas fa-info-circle"></i> Стреляйте пробелом</p>
+                        <p><i class="fas fa-info-circle"></i> Избегайте вражеских снарядов</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="side-panel right-panel">
+                <h3><i class="fas fa-history"></i> История</h3>
+                <div class="history">
+                    <p>Классическая игра "Танчики" (Battle City) была выпущена в 1985 году для Nintendo Entertainment System (NES).</p>
+                    <p>В оригинале было 35 уровней и двухпользовательский режим.</p>
+                </div>
+                
+                <h3><i class="fas fa-shield-alt"></i> Бонусы</h3>
+                <div class="powerups">
+                    <div class="powerup">
+                        <div class="powerup-icon helmet">Ш</div>
+                        <span>Защита</span>
+                    </div>
+                    <div class="powerup">
+                        <div class="powerup-icon star">★</div>
+                        <span>Улучшение</span>
+                    </div>
+                    <div class="powerup">
+                        <div class="powerup-icon clock">⌛</div>
+                        <span>Замедление</span>
+                    </div>
+                    <div class="powerup">
+                        <div class="powerup-icon bomb">💣</div>
+                        <span>Бомба</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer class="game-footer">
+            <p>Танчики 8-bit версия | Управление: WASD (движение), ПРОБЕЛ (стрельба), P (пауза), R (рестарт)</p>
+            <p class="copyright">© 2023 | Создано в стиле классической NES игры</p>
+        </footer>
+    </div>
+    
+    <audio id="shootSound" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-laser-gun-shot-1678.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="explosionSound" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-explosion-with-debris-1993.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="powerupSound" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-winning-chimes-2015.mp3" type="audio/mpeg">
+    </audio>
+    
+    <script src="game.js"></script>
+</body>
+</html>
